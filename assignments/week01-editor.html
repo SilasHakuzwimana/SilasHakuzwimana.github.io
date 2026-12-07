@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code editor | Silas HAKUZWIMANA</title>
+  <meta name="description" content="How I set up VS Code on Windows 11 with WSL2, Live Server and Git.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Silas <span>HAKUZWIMANA</span></a>
+      <nav aria-label="Main menu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html" aria-current="page">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta">Week 1 &middot; Assignment 01 &middot; Task 2</p>
+    <h1>Setting up my code editor</h1>
+
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+      <ol>
+        <li><a href="#assignment">The assignment</a></li>
+        <li><a href="#what-i-did">What I did</a></li>
+        <li><a href="#problems">Problems and how I solved them</a></li>
+        <li><a href="#learned">What I learned</a></li>
+        <li><a href="#references">Files and references</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="assignment">1. The assignment</h2>
+    <p>Install a code editor, open my repository in it, run Git from its built-in terminal, add a
+      live-preview extension, and make at least one commit from the editor's Source Control panel.</p>
+    <p>I chose <strong>Visual Studio Code</strong>, the recommended editor. It is free, has Git built in,
+      and, most importantly for my setup, its <strong>WSL extension</strong> lets the editor run on
+      Windows while my files, terminal and Git run inside Ubuntu on WSL2. I already use it for my React
+      and Python work, so I know its shortcuts.</p>
+
+    <h2 id="what-i-did">2. What I did</h2>
+    <ol class="steps">
+      <li>
+        <h3>Installed VS Code on Windows</h3>
+        <p>VS Code is installed on the <strong>Windows</strong> side, not inside Ubuntu. In PowerShell:</p>
+<pre><code>winget install -e --id Microsoft.VisualStudioCode</code></pre>
+        <p>(Or download the installer from <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a>
+          and keep the option <em>Add to PATH</em> ticked, which is what makes the <code>code</code>
+          command work from WSL.)</p>
+        <p>Then I installed the <strong>WSL</strong> extension by Microsoft, which connects the editor
+          to Ubuntu:</p>
+<pre><code>code --install-extension ms-vscode-remote.remote-wsl</code></pre>
+      </li>
+
+      <li>
+        <h3>Opened my repository from WSL</h3>
+        <p>In the Ubuntu terminal:</p>
+<pre><code>cd ~/projects/SilasHakuzwimana.github.io
+code .</code></pre>
+        <p><code>code .</code> opens the current folder (<code>.</code>). The first time, it downloads a
+          small &ldquo;VS Code Server&rdquo; into Ubuntu. The green box at the bottom left then shows
+          <strong>WSL: Ubuntu</strong>, meaning the editor is working on the Linux files directly.
+          VS Code asked whether I trust the authors of the folder; I clicked <em>Yes</em> since it is my
+          own code.</p>
+        <p class="note">I keep the repository in the Linux home folder (<code>~/projects</code>), not under
+          <code>/mnt/c/...</code>. Files on the Linux side are much faster for Git and are case-sensitive,
+          like the web servers that host the site.</p>
+      </li>
+
+      <li>
+        <h3>Used the built-in terminal</h3>
+        <p>I opened the terminal with <kbd>Ctrl</kbd>+<kbd>`</kbd> (the key under <kbd>Esc</kbd>). It
+          is a bash shell inside Ubuntu, already in the repository folder, so Git commands work straight away:</p>
+<pre><code>git status
+git pull
+git log --oneline -5</code></pre>
+        <p>Having the terminal next to the code means I never switch windows while working.</p>
+      </li>
+
+      <li>
+        <h3>Installed extensions</h3>
+        <p>I installed extensions from the Extensions view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>).
+          Because the window is connected to WSL, VS Code installs them <em>in WSL: Ubuntu</em> (there is
+          an <em>Install in WSL: Ubuntu</em> button). The same can be done from the built-in terminal:</p>
+<pre><code>code --install-extension ritwickdey.LiveServer
+code --install-extension esbenp.prettier-vscode
+code --install-extension streetsidesoftware.code-spell-checker</code></pre>
+        <table>
+          <tr><th>Extension</th><th>Why I added it</th></tr>
+          <tr><td><strong>Live Server</strong> (Ritwick Dey)</td><td>Serves the site at <code>http://127.0.0.1:5500</code> and reloads the browser every time I save, so I see changes as I type.</td></tr>
+          <tr><td><strong>Prettier</strong></td><td>Formats HTML and CSS consistently when I save, so indentation stays clean.</td></tr>
+          <tr><td><strong>Code Spell Checker</strong></td><td>This site is mostly English text; it underlines spelling mistakes in my documentation.</td></tr>
+        </table>
+        <p>To format on save, I opened <em>Settings</em> (<kbd>Ctrl</kbd>+<kbd>,</kbd>), searched for
+          <em>Format On Save</em> and ticked it.</p>
+      </li>
+
+      <li>
+        <h3>Previewed the site live</h3>
+        <p>With <code>index.html</code> open, I clicked <strong>Go Live</strong> in the blue status bar at
+          the bottom right (or right-click the file &rarr; <em>Open with Live Server</em>). WSL2 forwards
+          <code>localhost</code> to Windows automatically, so the page opened in my Windows browser at
+          <code>http://127.0.0.1:5500</code>, and every time I pressed <kbd>Ctrl</kbd>+<kbd>S</kbd> it
+          refreshed by itself.</p>
+    <figure>
+      <img src="../images/assignments/vscode-workspace.png" alt="VS Code with the site's HTML on the left, Live Server preview of the home page on the right, and the terminal at the bottom" loading="lazy">
+      <figcaption>My workspace: code, terminal and live preview side by side.</figcaption>
+    </figure>
+      </li>
+
+      <li>
+        <h3>Committed from the Source Control panel</h3>
+        <ol>
+          <li>Opened Source Control with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>. It lists every
+            changed file (<strong>M</strong> = modified, <strong>U</strong> = untracked).</li>
+          <li>Clicked a file to see a side-by-side diff of what changed.</li>
+          <li>Clicked the <strong>+</strong> next to each file to stage it (same as <code>git add</code>).</li>
+          <li>Typed a message in the box, for example <code>Add menu to all pages</code>, and clicked
+            <strong>Commit</strong>.</li>
+          <li>Clicked <strong>Sync Changes</strong> to push the commit to GitHub (same as <code>git push</code>).</li>
+        </ol>
+    <figure>
+      <img src="../images/assignments/vscode-source-control.png" alt="VS Code Source Control panel with staged changes and a commit message typed in" loading="lazy">
+      <figcaption>Committing from the Source Control panel instead of the terminal.</figcaption>
+    </figure>
+      </li>
+    </ol>
+
+    <h2 id="problems">3. Problems and how I solved them</h2>
+    <div class="problem">
+      <p><strong>Problem: <code>code: command not found</code> in the Ubuntu terminal.</strong></p>
+      <p>WSL adds Windows programs to the Linux <code>PATH</code> only when it starts, so a terminal that
+        was already open before VS Code was installed could not find it.</p>
+      <p><strong>Fix:</strong> close all Ubuntu terminals, run <code>wsl --shutdown</code> in PowerShell,
+        open Ubuntu again and retry <code>code .</code>. If it still fails, reinstall VS Code with
+        <em>Add to PATH</em> ticked.</p>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: Live Server opened the page but CSS did not load on the inner pages.</strong></p>
+      <p>On <code>assignments/week01-git.html</code> the page appeared unstyled. I had linked the
+        stylesheet as <code>href="style.css"</code>, but that file is one folder up from
+        <code>assignments/</code>.</p>
+      <p><strong>Fix:</strong> use a relative path that goes up one level:
+        <code>&lt;link rel="stylesheet" href="../style.css"&gt;</code>. I applied the same
+        <code>../</code> rule to images and menu links on every page inside <code>assignments/</code>.</p>
+    </div>
+
+    <h2 id="learned">4. What I learned</h2>
+    <p>The Source Control panel makes the Git cycle visible: I can see exactly what I am about to
+      commit before I commit it, which catches mistakes like stray debug files. The terminal is still
+      faster for me, but the panel's diff view is better for reviewing. Live Server changed how I
+      write HTML: instead of editing blind and refreshing, I watch the page change as I type.</p>
+
+    <h2 id="references">5. Files and references</h2>
+    <ul>
+      <li><a href="https://code.visualstudio.com/docs/remote/wsl">VS Code &ndash; Developing in WSL</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode">Microsoft Learn &ndash; Get started using VS Code with WSL</a></li>
+      <li><a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code &ndash; Using Git source control</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server extension</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier extension</a></li>
+      <li>Claude (Anthropic's AI assistant) helped me draft and structure this page; I did the setup myself.</li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Silas HAKUZWIMANA &middot; Kigali, Rwanda &middot;
+      <a href="https://github.com/SilasHakuzwimana">GitHub</a> &middot;
+      <a href="https://linkedin.com/in/silashakuzwimana">LinkedIn</a></p>
+    <p>Hand-written HTML &amp; CSS, hosted on GitHub Pages and Vercel.</p>
+  </footer>
+</body>
+</html>

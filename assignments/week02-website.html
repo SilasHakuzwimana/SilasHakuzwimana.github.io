@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building this website | Silas HAKUZWIMANA</title>
+  <meta name="description" content="How I built this documentation site with hand-written HTML and CSS and published it on GitHub Pages.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Silas <span>HAKUZWIMANA</span></a>
+      <nav aria-label="Main menu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html" aria-current="page">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta">Week 1 &middot; Assignment 01 &middot; Task 3</p>
+    <h1>Building this website</h1>
+
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+      <ol>
+        <li><a href="#assignment">The assignment</a></li>
+        <li><a href="#what-i-did">What I did</a></li>
+        <li><a href="#problems">Problems and how I solved them</a></li>
+        <li><a href="#learned">What I learned and what I would improve</a></li>
+        <li><a href="#review">Group review: feedback and changes</a></li>
+        <li><a href="#references">Files and references</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="assignment">1. The assignment</h2>
+    <p>Build a personal documentation site with six pages linked from one menu, publish it on GitHub
+      Pages at <a href="https://silashakuzwimana.github.io">https://silashakuzwimana.github.io</a>, and keep every image under 300 kB. I also deployed the same
+      repository to <strong>Vercel</strong> as a second host.</p>
+
+    <h2 id="what-i-did">2. What I did</h2>
+    <ol class="steps">
+      <li>
+        <h3>Chose hand-written HTML and CSS</h3>
+        <p>I could have used React or a static site generator, which I use at work, but I chose plain
+          HTML and CSS because:</p>
+        <ul>
+          <li><strong>No build step.</strong> GitHub Pages and Vercel serve the files exactly as I commit them, so
+            nothing can break between my laptop and the live site.</li>
+          <li><strong>Anyone can follow it.</strong> A new member only needs a text editor and a browser
+            to repeat what I did.</li>
+          <li><strong>Full control and fast pages.</strong> No framework code to download; the whole site
+            is a few kilobytes plus images.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>Planned the folder structure</h3>
+        <p>I followed the structure suggested in the assignment, with lowercase names and hyphens:</p>
+<pre><code>SilasHakuzwimana.github.io/
+├── index.html              <span class="c"># Home</span>
+├── about.html              <span class="c"># About me</span>
+├── public-speaking.html    <span class="c"># Toastmasters log</span>
+├── style.css               <span class="c"># one stylesheet for every page</span>
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── silas.jpg
+    ├── assignments/        <span class="c"># screenshots for assignment pages</span>
+    └── public-speaking/</code></pre>
+        <p>I created it from the terminal:</p>
+<pre><code>cd ~/projects/SilasHakuzwimana.github.io
+mkdir -p assignments images/assignments images/public-speaking
+touch index.html about.html public-speaking.html style.css
+touch assignments/week01-git.html assignments/week01-editor.html assignments/week02-website.html</code></pre>
+      </li>
+
+      <li>
+        <h3>Wrote the first page</h3>
+        <p>In VS Code, typing <code>!</code> and pressing <kbd>Tab</kbd> in an empty
+          <code>index.html</code> inserts an HTML skeleton (an Emmet shortcut). I then added the menu
+          and my introduction. The skeleton every page shares looks like this:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Home | Silas HAKUZWIMANA&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header"&gt;
+    &lt;nav aria-label="Main menu"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week01-git.html"&gt;Git &amp;amp; GitHub&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week01-editor.html"&gt;Code editor&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week02-website.html"&gt;Building this website&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="public-speaking.html"&gt;Public speaking&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hi, I'm Silas.&lt;/h1&gt;
+    ...
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <ul>
+          <li>The <code>viewport</code> meta tag makes the page fit phone screens.</li>
+          <li><code>aria-current="page"</code> marks the current page in the menu; the CSS highlights it,
+            and screen readers announce it.</li>
+          <li>Pages inside <code>assignments/</code> use <code>../</code> in front of every link,
+            stylesheet and image, because those files are one folder deeper.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>Styled it with one CSS file</h3>
+        <p><code>style.css</code> defines colours once as CSS variables, so the whole site can change
+          theme by editing a few lines. It also switches to dark colours automatically when the
+          visitor's system uses dark mode:</p>
+<pre><code>:root {
+  --bg: #fbfaf7;
+  --text: #1d2125;
+  --accent: #0b6e4f;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121416; --text: #e7e9eb; --accent: #3fbf8f; }
+}
+body { background: var(--bg); color: var(--text); }</code></pre>
+        <p>Other choices: a sticky header so the menu is always reachable, a content width of about
+          860&nbsp;px so lines stay readable, dark code blocks that scroll sideways on small screens, and
+          a media query that stacks the home page photo above the text on phones.</p>
+      </li>
+
+      <li>
+        <h3>Resized every image before committing</h3>
+        <p>Large photos make the site slow and bloat the repository forever, because Git keeps every
+          version. I used ImageMagick to shrink images to at most 1200&nbsp;px wide and compress them:</p>
+<pre><code>sudo apt install imagemagick -y
+<span class="c"># resize only if larger than 1200px, keep aspect ratio, compress</span>
+mogrify -resize '1200x1200&gt;' -quality 80 images/*.jpg
+mogrify -resize '1200x1200&gt;' images/assignments/*.png
+<span class="c"># check that every image is under 300 kB</span>
+du -h images/*.* images/assignments/*.*
+find images -type f -size +300k</code></pre>
+        <p>The last command prints nothing when every file is under 300&nbsp;kB. My profile photo went
+          from about 3&nbsp;MB (straight from the phone) to under 150&nbsp;kB. I also gave every image
+          descriptive <code>alt</code> text and a caption.</p>
+      </li>
+
+      <li>
+        <h3>Published with GitHub Pages</h3>
+        <p>After committing and pushing everything:</p>
+<pre><code>git add .
+git commit -m "Build all six pages, menu and stylesheet"
+git push origin main</code></pre>
+        <ol>
+          <li>On GitHub I opened the repository and went to <strong>Settings &rarr; Pages</strong>.</li>
+          <li>Under <em>Build and deployment</em>, <em>Source</em>: <strong>Deploy from a branch</strong>.</li>
+          <li><em>Branch</em>: <strong>main</strong>, folder <strong>/ (root)</strong>, then <strong>Save</strong>.</li>
+          <li>The <strong>Actions</strong> tab showed a <em>pages build and deployment</em> workflow
+            running. After about a minute it turned green.</li>
+          <li>I opened <a href="https://silashakuzwimana.github.io">https://silashakuzwimana.github.io</a> and checked every menu link, on my laptop and on my phone.</li>
+        </ol>
+    <figure>
+      <img src="../images/assignments/github-pages.png" alt="GitHub repository Settings, Pages section, with source Deploy from a branch, branch main and folder root" loading="lazy">
+      <figcaption>GitHub Pages settings for this site.</figcaption>
+    </figure>
+        <p>Every later <code>git push</code> redeploys the site automatically.</p>
+      </li>
+
+      <li>
+        <h3>Also deployed it on Vercel</h3>
+        <p>GitHub Pages is the official address for the programme. I also host the same repository on
+          <a href="https://vercel.com">Vercel</a>, which I use for client projects. Vercel gives a
+          preview link for every push and lets me add a custom domain later. Both hosts read the same
+          <code>main</code> branch, so one <code>git push</code> updates both sites.</p>
+        <ol>
+          <li>Signed in at <a href="https://vercel.com">vercel.com</a> with <strong>Continue with GitHub</strong>.</li>
+          <li>Clicked <strong>Add New&hellip; &rarr; Project</strong>, then <strong>Import</strong> next to
+            <code>SilasHakuzwimana.github.io</code>. The first time, Vercel asked for permission to read my
+            repositories, and I allowed it for this repository only.</li>
+          <li>Settings on the import screen:
+            <ul>
+              <li>Project name: <code>silashakuzwimana</code>. This sets the address
+                <code>silashakuzwimana.vercel.app</code>.</li>
+              <li>Framework preset: <strong>Other</strong>. It is plain HTML, so there is nothing to build.</li>
+              <li>Root directory: <code>./</code>. I left the build and output settings empty.</li>
+            </ul>
+          </li>
+          <li>Clicked <strong>Deploy</strong>. After about 20 seconds Vercel showed the live link.</li>
+        </ol>
+    <figure>
+      <img src="../images/assignments/vercel-deploy.png" alt="Vercel dashboard showing the silashakuzwimana project deployed successfully from the main branch" loading="lazy">
+      <figcaption>The same site deployed on Vercel from the main branch.</figcaption>
+    </figure>
+        <p class="note">Every link on this site uses the full file name (for example <code>about.html</code>),
+          so the same links work on GitHub Pages and Vercel without any extra configuration.</p>
+      </li>
+    </ol>
+
+    <h2 id="problems">3. Problems and how I solved them</h2>
+    <div class="problem">
+      <p><strong>Problem: an image showed on my laptop but was broken on the live site.</strong></p>
+      <p>I copied my photo from Windows, where it was named <code>Silas.JPG</code>, but my HTML said
+        <code>silas.jpg</code>. Windows ignores capital letters in file names, but GitHub Pages and Vercel
+        run on Linux servers where <code>Silas.JPG</code> and <code>silas.jpg</code> are different files,
+        so the live site answered &ldquo;file not found&rdquo;.</p>
+      <p><strong>Fix:</strong> rename with Git so the change is tracked, and use only lowercase names:</p>
+<pre><code>git mv images/Silas.JPG images/silas.jpg
+git commit -m "Rename profile photo to lowercase"
+git push</code></pre>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: the live site still showed the old version after pushing.</strong></p>
+      <p><strong>Fix:</strong> the deployment takes a minute. I watched the <em>Actions</em> tab until
+        the run was green, then hard-refreshed the browser with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>
+        to skip the cached copy.</p>
+    </div>
+
+    <h2 id="learned">4. What I learned and what I would improve</h2>
+    <p>Building without a framework reminded me how much plain HTML and CSS can do: variables, dark
+      mode, responsive layout and accessible navigation, all without JavaScript. Relative paths were
+      the main thing to get right once pages lived in sub-folders.</p>
+    <p><strong>Next improvements:</strong></p>
+    <ul>
+      <li>The menu is copied into every page, so adding a page means editing six files. When the site
+        grows I will either generate pages with a small script or move to a static site generator such
+        as MkDocs.</li>
+      <li>Add a collapsible &ldquo;hamburger&rdquo; menu for small phones.</li>
+      <li>Add a <code>404.html</code> page and an Open Graph image so links look good when shared.</li>
+      <li>Run an automated link and accessibility check (for example Lighthouse) in GitHub Actions on
+        every push.</li>
+    </ul>
+
+    <h2 id="review">5. Group review: feedback and changes</h2>
+    <p>Our team reviewed each other's sites. I followed a page on two teammates' sites and left each
+      of them three notes: one thing that was clear, one step that was missing or confusing, and one
+      suggestion.</p>
+    <table>
+      <tr><th>Reviewer</th><th>What they said</th><th>What I changed</th></tr>
+      <tr><td>Teammate 1 name</td><td>Clear: &hellip; <br>Missing/confusing: &hellip; <br>Suggestion: &hellip;</td><td>&hellip;</td></tr>
+      <tr><td>Teammate 2 name</td><td>Clear: &hellip; <br>Missing/confusing: &hellip; <br>Suggestion: &hellip;</td><td>&hellip;</td></tr>
+    </table>
+    <p>Sites I reviewed: <a href="#">teammate 1's site</a>, <a href="#">teammate 2's site</a>.</p>
+
+    <h2 id="references">6. Files and references</h2>
+    <ul>
+      <li>Source code: <a href="https://github.com/SilasHakuzwimana/SilasHakuzwimana.github.io">https://github.com/SilasHakuzwimana/SilasHakuzwimana.github.io</a> (see <code>style.css</code> for the full stylesheet)</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web">MDN &ndash; Getting started with the web</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">MDN &ndash; Using CSS custom properties</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs &ndash; Configuring a publishing source for GitHub Pages</a></li>
+      <li><a href="https://imagemagick.org/script/mogrify.php">ImageMagick &ndash; mogrify</a></li>
+      <li><a href="https://vercel.com/docs/git">Vercel Docs &ndash; Deploying Git repositories</a></li>
+      <li>Claude (Anthropic's AI assistant) helped me draft the page text and stylesheet; I reviewed and edited everything and published it myself.</li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Silas HAKUZWIMANA &middot; Kigali, Rwanda &middot;
+      <a href="https://github.com/SilasHakuzwimana">GitHub</a> &middot;
+      <a href="https://linkedin.com/in/silashakuzwimana">LinkedIn</a></p>
+    <p>Hand-written HTML &amp; CSS, hosted on GitHub Pages and Vercel.</p>
+  </footer>
+</body>
+</html>

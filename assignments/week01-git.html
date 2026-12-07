@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git and GitHub | Silas HAKUZWIMANA</title>
+  <meta name="description" content="How I set up Git in WSL2 on Windows 11, added an SSH key and pushed my first commit to GitHub.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Silas <span>HAKUZWIMANA</span></a>
+      <nav aria-label="Main menu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html" aria-current="page">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta">Week 1 &middot; Assignment 01 &middot; Task 1</p>
+    <h1>Git and GitHub</h1>
+
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+      <ol>
+        <li><a href="#assignment">The assignment</a></li>
+        <li><a href="#what-i-did">What I did</a></li>
+        <li><a href="#problems">Problems and how I solved them</a></li>
+        <li><a href="#learned">What I learned</a></li>
+        <li><a href="#references">Files and references</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="assignment">1. The assignment</h2>
+    <p>Create a GitHub account, install and configure Git, connect my computer to GitHub with an
+      SSH key, create a public repository named <code>SilasHakuzwimana.github.io</code>, then clone it, add a
+      file, commit and push.</p>
+    <p>My computer runs <strong>Windows 11</strong>, and I do my development inside
+      <strong>Ubuntu on WSL2</strong> (Windows Subsystem for Linux). Every command below runs in the
+      Ubuntu terminal: open <em>Windows Terminal</em> and choose the <em>Ubuntu</em> tab.</p>
+
+    <h2 id="what-i-did">2. What I did</h2>
+    <ol class="steps">
+      <li>
+        <h3>Used my existing GitHub account</h3>
+        <p>I already had a GitHub account, <a href="https://github.com/SilasHakuzwimana">SilasHakuzwimana</a>, which I use
+          for my work and open-source projects, so I used it for this assignment. If you are new,
+          sign up at <a href="https://github.com/signup">github.com/signup</a> and choose the username
+          carefully: it becomes the address of your site. Mine is <a href="https://silashakuzwimana.github.io">https://silashakuzwimana.github.io</a>. GitHub
+          addresses are not case-sensitive, so the capital letters in my username become lowercase in
+          the URL.</p>
+        <p>I checked that two-factor authentication is on under <em>Settings &rarr; Password and
+          authentication</em>, which protects the account.</p>
+        <p>WSL2 was already installed on my laptop. On a new Windows 11 machine it takes one command in
+          <strong>PowerShell run as Administrator</strong>, followed by a restart:</p>
+<pre><code>wsl --install
+wsl -l -v</code></pre>
+        <p><code>wsl --install</code> installs WSL2 with Ubuntu; <code>wsl -l -v</code> lists the installed
+          distributions and should show Ubuntu with <code>VERSION 2</code>.</p>
+      </li>
+
+      <li>
+        <h3>Installed Git inside WSL</h3>
+        <p>Git for Windows and Git inside WSL are separate programs. I work in WSL, so I installed
+          Git there from Ubuntu's package repository:</p>
+<pre><code>sudo apt update
+sudo apt install git -y
+git --version</code></pre>
+        <p><code>apt update</code> refreshes the list of available packages, <code>apt install git</code>
+          installs Git, and <code>git --version</code> confirms it works by printing the installed
+          version (for example <code>git version 2.43.0</code>).</p>
+      </li>
+
+      <li>
+        <h3>Told Git who I am</h3>
+        <p>Every commit records an author. These settings are saved once for my whole user account
+          (<code>--global</code>) in the file <code>~/.gitconfig</code>:</p>
+<pre><code>git config --global user.name "Silas HAKUZWIMANA"
+git config --global user.email "hakusilas@gmail.com"
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"
+git config --global core.autocrlf input
+git config --list</code></pre>
+        <ul>
+          <li><code>user.name</code> and <code>user.email</code> are stamped on every commit. I used the
+            same email as my GitHub account so GitHub links the commits to my profile.</li>
+          <li><code>init.defaultBranch main</code> makes new repositories start on a branch called
+            <code>main</code>, matching GitHub.</li>
+          <li><code>core.editor</code> tells Git to open VS Code when it needs me to write a message.</li>
+          <li><code>core.autocrlf input</code> stops Windows-style line endings (CRLF) from getting into
+            the repository if a file is ever edited from the Windows side.</li>
+          <li><code>git config --list</code> prints all the settings so I can check them.</li>
+        </ul>
+    <figure>
+      <img src="../images/assignments/git-config.png" alt="Terminal output of git config --list showing user.name and user.email" loading="lazy">
+      <figcaption>My Git configuration after running the commands above.</figcaption>
+    </figure>
+      </li>
+
+      <li>
+        <h3>Created an SSH key</h3>
+        <p>An SSH key lets my computer prove to GitHub who I am without typing a password every time I
+          push. It is a pair of files: a <strong>private key</strong> that never leaves my laptop and a
+          <strong>public key</strong> that I give to GitHub.</p>
+        <p>First I checked whether I already had one:</p>
+<pre><code>ls -al ~/.ssh</code></pre>
+        <p>There was no <code>id_ed25519</code> file, so I generated a new key using the modern Ed25519
+          algorithm, with my email as a label:</p>
+<pre><code>ssh-keygen -t ed25519 -C "hakusilas@gmail.com"</code></pre>
+        <p>I pressed <kbd>Enter</kbd> to accept the default location (<code>~/.ssh/id_ed25519</code>)
+          and typed a passphrase, which protects the key if someone copies my laptop's files.</p>
+        <p>Then I started the SSH agent and added the key to it, so I only type the passphrase once
+          per session:</p>
+<pre><code>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519</code></pre>
+      </li>
+
+      <li>
+        <h3>Added the public key to GitHub</h3>
+        <p>I printed the <em>public</em> key and copied the whole line (it starts with
+          <code>ssh-ed25519</code> and ends with my email):</p>
+<pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+        <p>On GitHub I went to <em>profile picture &rarr; Settings &rarr; SSH and GPG keys &rarr; New SSH
+          key</em>, gave it the title <code>Windows 11 WSL2 laptop</code>, left the type as
+          <em>Authentication Key</em>, pasted the key and clicked <em>Add SSH key</em>.</p>
+    <figure>
+      <img src="../images/assignments/github-ssh-key.png" alt="GitHub SSH and GPG keys settings page listing the key named Windows 11 WSL2 laptop" loading="lazy">
+      <figcaption>GitHub settings: the SSH key I added for my laptop.</figcaption>
+    </figure>
+      </li>
+
+      <li>
+        <h3>Tested the connection</h3>
+<pre><code>ssh -T git@github.com</code></pre>
+        <p>The first time, SSH asked whether to trust GitHub's server. I checked that the fingerprint
+          matched the one published in
+          <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub's documentation</a>
+          and typed <code>yes</code>. GitHub replied:</p>
+<pre><code>Hi SilasHakuzwimana! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+        <p>That message means the key works.</p>
+    <figure>
+      <img src="../images/assignments/ssh-test.png" alt="Terminal showing the successful ssh -T git@github.com greeting" loading="lazy">
+      <figcaption>Successful SSH test.</figcaption>
+    </figure>
+      </li>
+
+      <li>
+        <h3>Created the repository</h3>
+        <p>On GitHub I clicked <em>+ &rarr; New repository</em> and filled in:</p>
+        <ul>
+          <li>Repository name: <code>SilasHakuzwimana.github.io</code> (it must be exactly
+            <em>username</em>.github.io for GitHub Pages to serve it at the root address)</li>
+          <li>Visibility: <strong>Public</strong></li>
+          <li>Ticked <em>Add a README file</em></li>
+        </ul>
+    <figure>
+      <img src="../images/assignments/new-repo.png" alt="GitHub Create a new repository form filled in with SilasHakuzwimana.github.io and Public selected" loading="lazy">
+      <figcaption>Creating the public repository.</figcaption>
+    </figure>
+      </li>
+
+      <li>
+        <h3>Cloned it to my computer</h3>
+        <p>On the repository page I clicked <em>Code &rarr; SSH</em> and copied the address. Then:</p>
+<pre><code>mkdir -p ~/projects
+cd ~/projects
+git clone git@github.com:SilasHakuzwimana/SilasHakuzwimana.github.io.git
+cd SilasHakuzwimana.github.io
+ls -a</code></pre>
+        <p><code>git clone</code> downloads the repository and its whole history into a new folder.
+          <code>ls -a</code> shows the <code>README.md</code> and the hidden <code>.git</code> folder,
+          which is where Git stores the history.</p>
+      </li>
+
+      <li>
+        <h3>Added a file, committed and pushed</h3>
+<pre><code>echo "&lt;h1&gt;Hello, I am Silas&lt;/h1&gt;" &gt; index.html
+git status
+git add index.html
+git commit -m "Add first index.html"
+git push origin main</code></pre>
+        <table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>echo ... &gt; index.html</code></td><td>Creates a one-line HTML file.</td></tr>
+          <tr><td><code>git status</code></td><td>Shows that <code>index.html</code> is <em>untracked</em> (Git sees it but is not saving it yet).</td></tr>
+          <tr><td><code>git add index.html</code></td><td>Stages the file: puts it in the list of changes for the next commit.</td></tr>
+          <tr><td><code>git commit -m "..."</code></td><td>Saves a snapshot of the staged changes in the local history, with a message.</td></tr>
+          <tr><td><code>git push origin main</code></td><td>Sends my new commits from the local <code>main</code> branch to GitHub (<code>origin</code>).</td></tr>
+        </table>
+        <p>After pushing, I refreshed the repository page on GitHub and saw <code>index.html</code> there.</p>
+      </li>
+
+      <li>
+        <h3>Kept committing as the site grew</h3>
+        <p>From then on I repeated the same cycle every time I finished a piece of work:</p>
+<pre><code>git status
+git add .
+git commit -m "Describe what changed"
+git push</code></pre>
+        <p>To see the history I use:</p>
+<pre><code>git log --oneline</code></pre>
+        <p>Each line is one commit: a short ID followed by its message, newest at the top.</p>
+    <figure>
+      <img src="../images/assignments/git-log.png" alt="Terminal output of git log --oneline listing the site's commits" loading="lazy">
+      <figcaption>My commit history from <code>git log --oneline</code>.</figcaption>
+    </figure>
+      </li>
+    </ol>
+
+    <h2 id="problems">3. Problems and how I solved them</h2>
+    <div class="problem">
+      <p><strong>Problem: <code>Permission denied (publickey)</code> when testing SSH.</strong></p>
+      <p>After closing and reopening the Ubuntu terminal, <code>ssh -T git@github.com</code> and
+        <code>git push</code> failed even though the key was on GitHub. Unlike a normal Ubuntu desktop,
+        WSL has no keyring that remembers keys, so the SSH agent from my earlier session was gone and
+        no key was offered.</p>
+      <p><strong>Fix:</strong> I listed the keys the agent knows with <code>ssh-add -l</code> (it said
+        <em>The agent has no identities</em>), then added the key again:</p>
+<pre><code>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh -T git@github.com</code></pre>
+      <p>To avoid doing this every time, I added these lines to the end of <code>~/.bashrc</code>
+        (open it with <code>code ~/.bashrc</code>) so every new terminal starts the agent and loads the key:</p>
+<pre><code>if [ -z "$SSH_AUTH_SOCK" ]; then
+  eval "$(ssh-agent -s)" &gt; /dev/null
+  ssh-add ~/.ssh/id_ed25519 2&gt; /dev/null
+fi</code></pre>
+      <p>Then I reloaded it with <code>source ~/.bashrc</code>.</p>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: push rejected with <code>! [rejected] main -&gt; main (fetch first)</code>.</strong></p>
+      <p>I had edited the README directly on GitHub's website, so GitHub had a commit my laptop did
+        not have. Git refuses to push in that case so it does not overwrite work.</p>
+      <p><strong>Fix:</strong> download and replay the remote commit first, then push:</p>
+<pre><code>git pull --rebase origin main
+git push origin main</code></pre>
+      <p>Lesson: edit in one place, or always <code>git pull</code> before starting work.</p>
+    </div>
+
+    <h2 id="learned">4. What I learned</h2>
+    <p>I had used Git for years through habit, but writing every command down made me understand
+      what each one actually does, especially the difference between <em>staging</em>
+      (<code>git add</code>), <em>saving locally</em> (<code>git commit</code>) and <em>publishing</em>
+      (<code>git push</code>). I also learned why SSH keys come in pairs and why the private key must
+      never be shared. Writing for someone who has never used a terminal is harder than doing the
+      work, and it is a useful test of whether I really understand it.</p>
+
+    <h2 id="references">5. Files and references</h2>
+    <ul>
+      <li>This site's repository: <a href="https://github.com/SilasHakuzwimana/SilasHakuzwimana.github.io">https://github.com/SilasHakuzwimana/SilasHakuzwimana.github.io</a></li>
+      <li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Pro Git &ndash; First-Time Git Setup</a></li>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">GitHub Docs &ndash; Generating a new SSH key</a></li>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection">GitHub Docs &ndash; Testing your SSH connection</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Docs &ndash; Creating a GitHub Pages site</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft Learn &ndash; Install WSL</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git">Microsoft Learn &ndash; Get started using Git on WSL</a></li>
+      <li>Claude (Anthropic's AI assistant) helped me draft and structure this page; I ran and checked every command myself.</li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Silas HAKUZWIMANA &middot; Kigali, Rwanda &middot;
+      <a href="https://github.com/SilasHakuzwimana">GitHub</a> &middot;
+      <a href="https://linkedin.com/in/silashakuzwimana">LinkedIn</a></p>
+    <p>Hand-written HTML &amp; CSS, hosted on GitHub Pages and Vercel.</p>
+  </footer>
+</body>
+</html>
